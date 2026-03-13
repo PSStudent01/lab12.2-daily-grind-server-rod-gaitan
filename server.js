@@ -10,10 +10,31 @@ const app = express() // Creating an Express application instance
                       // the 'app' object = what could be considered the core of the server as together with other methods shapes the server.
                       // synonyms:
                       // - express = blueprint = class
-                      // - app = object = class_instabce
+                      // - app = object = class_instance
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// )
+const PORT = 3000 // Defining the port on which requests will be listened to
+
+//  )
+app.listen(PORT, () => {  //the 'app' object being used to start the server on port 3000
+  console.log(`Server is running on port ${PORT}`); //server message when server is running
+});
 
 
 

@@ -13,34 +13,41 @@ const app = express() // Creating an Express application instance
                       // - app = object = class_instance
 
 // 3)
-app.get('/api/fun-fact', async (req, res) => { //the 'app' object being used to define the route for the fun fact API
+app.get('/api/fun-fact', async (req, res) => { //the 'app' object being used to define the route for the 'fun fact' API.
   try{
      const response = await axios.get('https://uselessfacts.jsph.pl/api/v2/facts/random') // 3a) Fetching from the external API
                                                                                           // - 'axios' = the axios library in the form of an object
                                                                                           // - 'get()' = method call that tells axios to make teh GET request to fetch data
                                                                                           // - 'https://uselessfacts.jsph.pl/api/v2/facts/random' - APi endpoint making the request to
-                                                                                          // -  'await' = pauses execution until the request completes and the data comes back, since network requests take time
+                                                                                          // -  'await' = since fetching from an external API takes time, 'async/await' tells your server to wait for the response before moving on
                                                                                           // - 'response' =  the object returned from the 'axios.get()' call.
                                                                                           // says "hey go to this URL, fetch some data, wait for it to come back, and store the result in response.""
-      const fact = response.data.text   // 3b) Extracts only the string from the 'response'
+      const fact = response.data.text   // 3b) axios stores the API response in '.data', and we're only extracting the 'text' field from '.data' object
                                         // - 'response' =  the object returned from the 'axios.get()' call.
                                         // - 'data'  = contains the actual data returned from the API  
                                         // - .text = coverts the data into a text string  
                                         // says "hey from the 'response', grab the data, and from that data grab the text, and store it in fact." 
       
-      res.json({ fact: fact });  // 3c) Sends the data back to the 'client' in json format
+      res.json({ fact: fact });  // 3c) Sends the data back / Responds back to the 'client' (browser) in json format, rather tha in html format  
+                                  // - 'res' = the response object that represents the 'HTTP response' back to the client/browser
+                                  // - '.json()' =  method applied to 'res' object that sends a JSON formatted response back to the client
+                                  // - '{ fact: fact }' = the object being sent back, where...
+                                  // - 'fact' (left) = the property name in the JSON response, aka the 'key'
+                                  // - 'fact' (right) = the variable holding the 'fact' string that came from the API
+                                  // says "hey, send a JSON response back to the client with a property called 'fact' containing the 'fact string'."
 
-  } catch{
-
-
-
+  } catch{ // if anything goes wrong (external API is down, network error etc.) this block handles it gracefully instead of crashing the server.
+       // 3d) Error handling.
+       res.status(500).json({ error: 'Could not fetch fun fact' }); // - 'res' = 'res' object that represents response back to the client/browser (not HTTP itc)
+                                                                    // - '.status(500' = sets the HTTP status code to 500. See list of most common codes below
+                                                                    // - 'json()' = method applied to 'res' that sends a 'JSON' formatted response back to the client.
+                                                                    // - '{ error: 'Could not fetch fun fact' }' — the object being sent back client, where:
+                                                                    // - 'error' — the key name
+                                                                    // - 'Could not fetch fun fact' — error message to communicate to client/server
   }
- 
 
 }
 )
-
-
 
 // )
 const PORT = 3000 // Defining the port on which requests will be listened to
@@ -53,6 +60,7 @@ app.listen(PORT, () => {  //the 'app' object being used to start the server on p
 
 
 /*
+#
 3b)
 For example, the API might return something like:
 json
@@ -64,4 +72,19 @@ json
   }
 }
 So 'response.data.text' would give you just "My name is Hulk."
+
+#
+- app.use() — the 'app' object being used to add middleware. Not in this case
+
+#
+HTTP status codes 
+200 OK - success
+201 Created - something was created
+400 Bad Request - client sent something wrong
+404 Not Found - resource doesn't exist
+500 Internal Server Error - something broke on the server
+
+#
+res.anything() — the res (response) object always sends data to the client/browser
+console.log() — that's what prints to the server terminal
 */

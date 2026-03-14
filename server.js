@@ -22,6 +22,9 @@ app.get('/api/fun-fact', async (req, res) => { //the 'app' object being used to 
                                                                                           // -  'await' = since fetching from an external API takes time, 'async/await' tells your server to wait for the response before moving on
                                                                                           // - 'response' =  the object returned from the 'axios.get()' call.
                                                                                           // says "hey go to this URL, fetch some data, wait for it to come back, and store the result in response.""
+      
+      //res.json(response.data); // sending the entire object back to the client.
+      
       const fact = response.data.text   // 3b) axios stores the API response in '.data', and we're only extracting the 'text' field from '.data' object
                                         // - 'response' =  the object returned from the 'axios.get()' call.
                                         // - 'data'  = contains the actual data returned from the API  
@@ -87,4 +90,8 @@ HTTP status codes
 #
 res.anything() — the res (response) object always sends data to the client/browser
 console.log() — that's what prints to the server terminal
+
+#
+- you must start server whenever you make a change that involves sending dat aback to teh client
 */
+
